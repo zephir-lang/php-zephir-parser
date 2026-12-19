@@ -200,6 +200,7 @@
                     <file name="issue26-non-consecutive-const.phpt" role="test"/>
                     <file name="method-visibility.phpt" role="test"/>
                     <file name="property-default-expression.phpt" role="test"/>
+                    <file name="property-shortcut-visibility.phpt" role="test"/>
                     <file name="readonly-property-trait.phpt" role="test"/>
                     <file name="readonly-property.phpt" role="test"/>
                     <file name="return-static-with-class-param.phpt" role="test"/>
