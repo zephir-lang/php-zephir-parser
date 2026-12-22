@@ -386,6 +386,7 @@
                     <file name="scall-string-method-static.phpt" role="test"/>
                     <file name="scall-string-method.phpt" role="test"/>
                     <file name="scall.phpt" role="test"/>
+                    <file name="static.phpt" role="test"/>
                     <file name="throw.phpt" role="test"/>
                     <file name="unset.phpt" role="test"/>
                 </dir>

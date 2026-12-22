@@ -1523,6 +1523,18 @@ static void xx_ret_declare_statement(zval *ret, int type, zval *variables, xx_sc
 	parser_add_int(ret, "char", state->active_char);
 }
 
+static void xx_ret_static_statement(zval *ret, zval *variables, xx_scanner_state *state)
+{
+	array_init(ret);
+
+	parser_add_str(ret, "type", "static");
+	parser_add_zval(ret, "variables", variables);
+
+	parser_add_str(ret, "file", state->active_file);
+	parser_add_int(ret, "line", state->active_line);
+	parser_add_int(ret, "char", state->active_char);
+}
+
 static void xx_ret_declare_variable(zval *ret, xx_parser_token *T, zval *expr, xx_scanner_state *state)
 {
 	array_init(ret);
