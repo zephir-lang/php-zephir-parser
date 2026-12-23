@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased]
+## [2.13.0] - 2026-12-23
 ### Added
 - Support a visibility before a property shortcut, such as `protected get` or `private set`, parsed to a `visibility` list on the `shortcut` node ([zephir-lang/zephir#2872](https://github.com/zephir-lang/zephir/issues/2872))
 - Support static variables, such as `static a, b = 1;`, parsed to a `static` statement with the `variables` list a `declare` statement has ([zephir-lang/zephir#941](https://github.com/zephir-lang/zephir/issues/941))

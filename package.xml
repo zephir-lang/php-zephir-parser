@@ -12,11 +12,11 @@
         <email>anton@phalcon.io</email>
         <active>yes</active>
     </lead>
-    <date>2026-11-20</date>
+    <date>2026-12-23</date>
     <time>10:00:00</time>
     <version>
-        <release>2.12.0</release>
-        <api>2.12.0</api>
+        <release>2.13.0</release>
+        <api>2.13.0</api>
     </version>
     <stability>
         <release>stable</release>
@@ -24,6 +24,15 @@
     </stability>
     <license uri="https://github.com/zephir-lang/php-zephir-parser/blob/development/LICENSE">MIT</license>
     <notes>
+        Wed, Dec 23, 2026 - Zephir Parser 2.13.0
+
+        = Added:
+
+        - A visibility before a property shortcut, such as `protected get` or
+          `private set` (zephir-lang/zephir#2872).
+        - Static variables, such as `static a, b = 1;`
+          (zephir-lang/zephir#941).
+
         Fri, Nov 20, 2026 - Zephir Parser 2.12.0
 
         = Added:
