@@ -402,6 +402,7 @@ xx_statement ::= xx_cblock
     | xx_unset_statement
     | xx_throw_statement
     | xx_declare_statement
+    | xx_static_statement
     | xx_break_statement
     | xx_continue_statement
     | xx_while_statement
@@ -466,6 +467,8 @@ xx_declare_statement ::= TYPE_INTEGER xx_declare_variable_list DOTCOMMA
     | TYPE_ARRAY xx_declare_variable_list DOTCOMMA
     | TYPE_MIXED xx_declare_variable_list DOTCOMMA
     | TYPE_OBJECT xx_declare_variable_list DOTCOMMA
+
+xx_static_statement ::= STATIC xx_declare_variable_list DOTCOMMA
 
 xx_break_statement ::= BREAK DOTCOMMA
 xx_continue_statement ::= CONTINUE DOTCOMMA

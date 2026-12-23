@@ -756,7 +756,7 @@ static void xx_ret_class_property_union(zval *ret, zval *visibility, zval *union
 	parser_add_int(ret, "char", state->active_char);
 }
 
-static void xx_ret_property_shortcut(zval *ret, xx_parser_token *C, xx_parser_token *D, xx_scanner_state *state)
+static void xx_ret_property_shortcut(zval *ret, xx_parser_token *C, zval *visibility, xx_parser_token *D, xx_scanner_state *state)
 {
 	array_init(ret);
 
@@ -764,6 +764,10 @@ static void xx_ret_property_shortcut(zval *ret, xx_parser_token *C, xx_parser_to
 	if (C) {
 		parser_add_str_free(ret, "docblock", C->token);
 		efree(C);
+	}
+
+	if (visibility) {
+		parser_add_zval(ret, "visibility", visibility);
 	}
 
 	parser_add_str_free(ret, "name", D->token);
@@ -1000,6 +1004,17 @@ static void xx_ret_list(zval *ret, zval *list_left, zval *list_right, xx_scanner
 	}
 
 	parser_array_append(ret, list_right);
+}
+
+/**
+ * The visibility of a property shortcut, a one-item list like a method's.
+ */
+static void xx_ret_shortcut_visibility(zval *ret, const char *visibility, xx_scanner_state *state)
+{
+	zval item;
+
+	parser_get_string(&item, visibility);
+	xx_ret_list(ret, NULL, &item, state);
 }
 
 static void xx_ret_let_statement(zval *ret, zval *assignments, xx_scanner_state *state)
@@ -1501,6 +1516,18 @@ static void xx_ret_declare_statement(zval *ret, int type, zval *variables, xx_sc
 			fprintf(stderr, "err 2?\n");
 	}
 
+	parser_add_zval(ret, "variables", variables);
+
+	parser_add_str(ret, "file", state->active_file);
+	parser_add_int(ret, "line", state->active_line);
+	parser_add_int(ret, "char", state->active_char);
+}
+
+static void xx_ret_static_statement(zval *ret, zval *variables, xx_scanner_state *state)
+{
+	array_init(ret);
+
+	parser_add_str(ret, "type", "static");
 	parser_add_zval(ret, "variables", variables);
 
 	parser_add_str(ret, "file", state->active_file);

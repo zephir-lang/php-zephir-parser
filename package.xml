@@ -200,6 +200,7 @@
                     <file name="issue26-non-consecutive-const.phpt" role="test"/>
                     <file name="method-visibility.phpt" role="test"/>
                     <file name="property-default-expression.phpt" role="test"/>
+                    <file name="property-shortcut-visibility.phpt" role="test"/>
                     <file name="readonly-property-trait.phpt" role="test"/>
                     <file name="readonly-property.phpt" role="test"/>
                     <file name="return-static-with-class-param.phpt" role="test"/>
@@ -385,6 +386,7 @@
                     <file name="scall-string-method-static.phpt" role="test"/>
                     <file name="scall-string-method.phpt" role="test"/>
                     <file name="scall.phpt" role="test"/>
+                    <file name="static.phpt" role="test"/>
                     <file name="throw.phpt" role="test"/>
                     <file name="unset.phpt" role="test"/>
                 </dir>

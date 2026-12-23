@@ -953,11 +953,32 @@ xx_class_property_shortcuts_list(R) ::= xx_class_property_shortcut(S) . {
 }
 
 xx_class_property_shortcut(R) ::= IDENTIFIER(D) . {
-	xx_ret_property_shortcut(&R, NULL, D, status->scanner_state);
+	xx_ret_property_shortcut(&R, NULL, NULL, D, status->scanner_state);
 }
 
 xx_class_property_shortcut(R) ::= COMMENT(C) IDENTIFIER(D) . {
-	xx_ret_property_shortcut(&R, C, D, status->scanner_state);
+	xx_ret_property_shortcut(&R, C, NULL, D, status->scanner_state);
+}
+
+/* A shortcut may name the visibility of its accessor: `protected get` (zephir-lang/zephir#2872) */
+xx_class_property_shortcut(R) ::= xx_shortcut_visibility(V) IDENTIFIER(D) . {
+	xx_ret_property_shortcut(&R, NULL, &V, D, status->scanner_state);
+}
+
+xx_class_property_shortcut(R) ::= COMMENT(C) xx_shortcut_visibility(V) IDENTIFIER(D) . {
+	xx_ret_property_shortcut(&R, C, &V, D, status->scanner_state);
+}
+
+xx_shortcut_visibility(R) ::= PUBLIC . {
+	xx_ret_shortcut_visibility(&R, "public", status->scanner_state);
+}
+
+xx_shortcut_visibility(R) ::= PROTECTED . {
+	xx_ret_shortcut_visibility(&R, "protected", status->scanner_state);
+}
+
+xx_shortcut_visibility(R) ::= PRIVATE . {
+	xx_ret_shortcut_visibility(&R, "private", status->scanner_state);
 }
 
 /*
@@ -1952,6 +1973,10 @@ xx_statement(R) ::= xx_declare_statement(S) . {
 	R = S;
 }
 
+xx_statement(R) ::= xx_static_statement(S) . {
+	R = S;
+}
+
 xx_statement(R) ::= xx_break_statement(S) . {
 	R = S;
 }
@@ -2766,6 +2791,11 @@ xx_declare_statement(R) ::= TYPE_MIXED xx_declare_variable_list(L) DOTCOMMA . {
 
 xx_declare_statement(R) ::= TYPE_OBJECT xx_declare_variable_list(L) DOTCOMMA . {
 	xx_ret_declare_statement(&R, XX_T_TYPE_OBJECT, &L, status->scanner_state);
+}
+
+/* static a, b = expr; `static::method();` shifts DOUBLECOLON instead of a name */
+xx_static_statement(R) ::= STATIC xx_declare_variable_list(L) DOTCOMMA . {
+	xx_ret_static_statement(&R, &L, status->scanner_state);
 }
 
 xx_declare_variable_list(R) ::= xx_declare_variable_list(L) COMMA xx_declare_variable(V) . {
